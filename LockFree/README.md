@@ -1,38 +1,20 @@
-# Lock-Free Experiments (C++ / Rust)
+# Lock-Free Algorithms & Concurrency Research
 
-This directory contains my experiments and learning notes on lock-free
-data structures and concurrent programming.
+This directory contains research on non-blocking data structures and low-level synchronization primitives.
 
-The goal is not to provide a production-ready library,
-but to understand *why* lock-free algorithms are designed the way they are.
+## 🛠 Technical Challenges
 
-## Topics Covered
+### 1. Resolving the ABA Problem (`taggedptr.cpp`)
+- **Challenge**: Addressing the issue where a memory location is changed from A to B and back to A, causing false successes in CAS (Compare-And-Swap) operations.
+- **Solution**: Implemented a **Tagged Pointer** (double-word CAS approach) to ensure versioning and prevent ABA-related data corruption.
 
-- Atomic operations (CAS)
-- Memory ordering (Acquire / Release / AcqRel)
-- ABA problem and tagged pointers
-- Epoch-Based Reclamation (EBR)
-- Comparison with lock-based designs
+### 2. High-Performance Synchronization (`spinlock.cpp`)
+- Implementation of a lightweight spinlock using atomic operations to minimize context-switch overhead in low-latency scenarios.
 
-## Design Focus
+### 3. Non-Blocking Queue Research (`LockFreeQueueful.cpp`)
+- Exploring thread-safe, lock-free queue designs to achieve high throughput in multi-producer, multi-consumer environments.
 
-I focus on understanding:
-
-- What data is being **published** to other threads
-- What data is only being **read**
-- Where memory ordering is actually required
-- How lifetime safety is enforced without locks
-
-Rather than hiding complexity, this code makes the trade-offs explicit.
-
-## Notes
-
-- Code is intentionally minimal and sometimes incomplete.
-- Safety invariants and reasoning are documented in comments.
-- Some implementations are learning-oriented and not optimized.
-
-## Status
-
-- Basic lock-free stack (Treiber Stack)
-- Epoch-based memory reclamation experiments
-- Tagged pointer usage for ABA prevention
+---
+## 🔬 Learning Focus
+- Deep dive into **C++ Memory Model** (acquire/release semantics).
+- Understanding hardware-level atomic instructions and cache coherency.

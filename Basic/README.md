@@ -1,18 +1,21 @@
-# Basic C++ Practice
+# C++ Systems Programming Fundamentals
 
-This directory contains small C++ programs written to
-practice and confirm fundamental language features.
+This directory contains research and implementations focused on modern C++ (C++17/20) features, with a primary emphasis on memory safety, concurrency, and resource management.
 
-The focus here is not on building complete applications,
-but on understanding how C++ behaves at a low level.
+## 🛠 Key Technical Focus
 
-## Topics Covered
+### 1. Asynchronous Programming (`future.cpp`)
+- **Objective**: Mastering thread synchronization and safe data retrieval from asynchronous tasks.
+- **Implementation**: Utilized `std::future` and `std::promise` to manage object lifetimes and prevent deadlocks in multi-threaded environments.
 
-- Value vs reference semantics
-- Object lifetime and RAII
-- Pointers and memory ownership
-- Const correctness
-- Basic standard library usage
+### 2. Resource Management & Memory Safety (`rule.cpp`, `weak.cpp`, `realmove.cpp`)
+- **Rule of 5**: Implementation of the destructor, copy/move constructors, and copy/move assignment operators to ensure leak-free resource handling.
+- **Smart Pointers**: Researching circular reference resolution using `std::weak_ptr` and ensuring deterministic destruction.
+- **Move Semantics**: Leveraging `std::move` to optimize performance by eliminating unnecessary deep copies.
 
-Each file is intentionally kept small and focused on
-a single concept.
+### 3. Memory Optimization (`yesreserve.cpp`)
+- Analyzing the impact of `std::vector::reserve()` on memory fragmentation and heap allocation frequency.
+
+---
+## 🚀 Roadmap
+These low-level fundamentals serve as the backbone for my more complex projects in the `Network` (protocol implementation) and `LockFree` (non-blocking algorithms) directories.

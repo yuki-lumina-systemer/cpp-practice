@@ -1,27 +1,19 @@
-# TCP Server (C++)
+# Network Protocol Implementation
 
-This project implements a simple TCP server using `select()`.
+This directory focuses on low-level socket programming and the implementation of reliable communication patterns over TCP/IP.
 
-## Key Concepts
+## 🛠 Technical Challenges Addressed
 
-- TCP is a byte stream (no message boundaries)
-- Message framing is handled at the application level
-- Length-header protocol (4-byte header + payload)
+### 1. Robust Data Retrieval (`recv.cpp`, `on_recv.cpp`)
+- **Stream Processing**: Handling TCP byte streams to ensure complete message retrieval regardless of packet fragmentation.
+- **Error Handling**: Implementing robust check mechanisms for socket states to prevent hanging or silent failures.
 
-## Design
+### 2. Event-Driven Patterns (`submit.cpp`)
+- Researching efficient task submission patterns for handling multiple network events asynchronously.
 
-Each connection maintains its own state:
+### 3. Graceful Termination (`shutdown.cpp`)
+- Implementing proper connection teardown sequences to ensure all pending data is flushed and resources are released without leaks.
 
-- `acc` : accumulated unread bytes
-- `has_len` : whether message length is known
-- `need` : total payload size
-
-The `on_recv` function acts as a state machine
-that reconstructs complete messages from the TCP stream.
-
-## Status
-
-This implementation correctly handles:
-- partial recv
-- multiple messages in one recv
-- message reconstruction across multiple recv calls
+---
+## 🎯 Networking Goal
+My goal is to deepen my understanding of the Android Networking stack and contribute to high-performance, core networking modules.
